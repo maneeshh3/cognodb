@@ -80,6 +80,7 @@ TECHNOLOGIES = [
     {"name": "Node.js", "labels": ["Technology", "Infrastructure"], "category": "Runtime Environment", "description": "V8-powered asynchronous event-driven JavaScript runtime for scalable backend servers."},
     {"name": "Vue.js", "labels": ["Technology", "Framework"], "category": "UI Library", "description": "Progressive JavaScript framework for building approachable and performant web interfaces."},
     {"name": "Tailwind CSS", "labels": ["Technology", "Tool"], "category": "Styling", "description": "Utility-first CSS framework for rapid modern UI composition."},
+    {"name": "WebAssembly", "labels": ["Technology", "Tool"], "category": "Runtime & Binary", "description": "Binary instruction format for stack-based execution in high-performance web engines."},
 
     # Databases & Storage
     {"name": "CognoDB", "labels": ["Technology", "Database"], "category": "Graph Database", "description": "High-performance graph database speaking openCypher over Bolt for connected data."},
@@ -162,106 +163,106 @@ ROLES = [
 # RELATIONSHIP DEFINITIONS
 # ==============================================================================
 
-# Project -> USES / BUILT_WITH -> Technology
+# Project -> USES -> Technology
 PROJECT_TECH_RELATIONSHIPS = [
     # OpenAGI Agent Fleet
-    ("OpenAGI Agent Fleet", "USES", "Python", {"layer": "core", "critical": True}),
-    ("OpenAGI Agent Fleet", "USES", "FastAPI", {"layer": "backend", "critical": True}),
-    ("OpenAGI Agent Fleet", "USES", "PyTorch", {"layer": "ai", "critical": True}),
-    ("OpenAGI Agent Fleet", "USES", "LangChain", {"layer": "orchestration", "critical": True}),
-    ("OpenAGI Agent Fleet", "USES", "CognoDB", {"layer": "memory_graph", "critical": True}),
-    ("OpenAGI Agent Fleet", "USES", "Pinecone", {"layer": "vector_store", "critical": False}),
-    ("OpenAGI Agent Fleet", "USES", "Docker", {"layer": "infra", "critical": True}),
+    ("OpenAGI Agent Fleet", "Python", "core", True),
+    ("OpenAGI Agent Fleet", "FastAPI", "backend", True),
+    ("OpenAGI Agent Fleet", "PyTorch", "ai", True),
+    ("OpenAGI Agent Fleet", "LangChain", "orchestration", True),
+    ("OpenAGI Agent Fleet", "CognoDB", "memory_graph", True),
+    ("OpenAGI Agent Fleet", "Pinecone", "vector_store", False),
+    ("OpenAGI Agent Fleet", "Docker", "infra", True),
 
     # Stripe Global Billing Engine
-    ("Stripe Global Billing Engine", "USES", "Go", {"layer": "core", "critical": True}),
-    ("Stripe Global Billing Engine", "USES", "PostgreSQL", {"layer": "database", "critical": True}),
-    ("Stripe Global Billing Engine", "USES", "Redis", {"layer": "cache", "critical": True}),
-    ("Stripe Global Billing Engine", "USES", "Kafka", {"layer": "event_stream", "critical": True}),
-    ("Stripe Global Billing Engine", "USES", "Kubernetes", {"layer": "infra", "critical": True}),
-    ("Stripe Global Billing Engine", "USES", "AWS", {"layer": "cloud", "critical": True}),
+    ("Stripe Global Billing Engine", "Go", "core", True),
+    ("Stripe Global Billing Engine", "PostgreSQL", "database", True),
+    ("Stripe Global Billing Engine", "Redis", "cache", True),
+    ("Stripe Global Billing Engine", "Kafka", "event_stream", True),
+    ("Stripe Global Billing Engine", "Kubernetes", "infra", True),
+    ("Stripe Global Billing Engine", "AWS", "cloud", True),
 
     # Vercel Edge Middleware
-    ("Vercel Edge Middleware", "USES", "Rust", {"layer": "engine", "critical": True}),
-    ("Vercel Edge Middleware", "USES", "TypeScript", {"layer": "runtime", "critical": True}),
-    ("Vercel Edge Middleware", "USES", "Next.js", {"layer": "framework", "critical": True}),
-    ("Vercel Edge Middleware", "USES", "Vercel", {"layer": "platform", "critical": True}),
+    ("Vercel Edge Middleware", "Rust", "engine", True),
+    ("Vercel Edge Middleware", "TypeScript", "runtime", True),
+    ("Vercel Edge Middleware", "Next.js", "framework", True),
+    ("Vercel Edge Middleware", "Vercel", "platform", True),
 
     # Netflix Dynamic Personalizer
-    ("Netflix Dynamic Personalizer", "USES", "Python", {"layer": "ai", "critical": True}),
-    ("Netflix Dynamic Personalizer", "USES", "PyTorch", {"layer": "model", "critical": True}),
-    ("Netflix Dynamic Personalizer", "USES", "Kafka", {"layer": "stream", "critical": True}),
-    ("Netflix Dynamic Personalizer", "USES", "Redis", {"layer": "cache", "critical": True}),
-    ("Netflix Dynamic Personalizer", "USES", "CognoDB", {"layer": "knowledge_graph", "critical": True}),
-    ("Netflix Dynamic Personalizer", "USES", "AWS", {"layer": "cloud", "critical": True}),
+    ("Netflix Dynamic Personalizer", "Python", "ai", True),
+    ("Netflix Dynamic Personalizer", "PyTorch", "model", True),
+    ("Netflix Dynamic Personalizer", "Kafka", "stream", True),
+    ("Netflix Dynamic Personalizer", "Redis", "cache", True),
+    ("Netflix Dynamic Personalizer", "CognoDB", "knowledge_graph", True),
+    ("Netflix Dynamic Personalizer", "AWS", "cloud", True),
 
     # Uber Geospatial Dispatch Graph
-    ("Uber Geospatial Dispatch Graph", "USES", "Go", {"layer": "backend", "critical": True}),
-    ("Uber Geospatial Dispatch Graph", "USES", "CognoDB", {"layer": "routing_graph", "critical": True}),
-    ("Uber Geospatial Dispatch Graph", "USES", "Redis", {"layer": "live_geo_cache", "critical": True}),
-    ("Uber Geospatial Dispatch Graph", "USES", "Kafka", {"layer": "events", "critical": True}),
-    ("Uber Geospatial Dispatch Graph", "USES", "Kubernetes", {"layer": "infra", "critical": True}),
+    ("Uber Geospatial Dispatch Graph", "Go", "backend", True),
+    ("Uber Geospatial Dispatch Graph", "CognoDB", "routing_graph", True),
+    ("Uber Geospatial Dispatch Graph", "Redis", "live_geo_cache", True),
+    ("Uber Geospatial Dispatch Graph", "Kafka", "events", True),
+    ("Uber Geospatial Dispatch Graph", "Kubernetes", "infra", True),
 
     # Databricks Delta Lakehouse
-    ("Databricks Delta Lakehouse", "USES", "Rust", {"layer": "core_engine", "critical": True}),
-    ("Databricks Delta Lakehouse", "USES", "Python", {"layer": "sdk", "critical": False}),
-    ("Databricks Delta Lakehouse", "USES", "ClickHouse", {"layer": "analytics", "critical": False}),
-    ("Databricks Delta Lakehouse", "USES", "Kubernetes", {"layer": "compute_fleet", "critical": True}),
+    ("Databricks Delta Lakehouse", "Rust", "core_engine", True),
+    ("Databricks Delta Lakehouse", "Python", "sdk", False),
+    ("Databricks Delta Lakehouse", "ClickHouse", "analytics", False),
+    ("Databricks Delta Lakehouse", "Kubernetes", "compute_fleet", True),
 
     # Cursor AI Developer Suite
-    ("Cursor AI Developer Suite", "USES", "TypeScript", {"layer": "frontend", "critical": True}),
-    ("Cursor AI Developer Suite", "USES", "Python", {"layer": "ai_backend", "critical": True}),
-    ("Cursor AI Developer Suite", "USES", "FastAPI", {"layer": "gateway", "critical": True}),
-    ("Cursor AI Developer Suite", "USES", "CognoDB", {"layer": "codebase_graph", "critical": True}),
-    ("Cursor AI Developer Suite", "USES", "Qdrant", {"layer": "vector_embeddings", "critical": True}),
+    ("Cursor AI Developer Suite", "TypeScript", "frontend", True),
+    ("Cursor AI Developer Suite", "Python", "ai_backend", True),
+    ("Cursor AI Developer Suite", "FastAPI", "gateway", True),
+    ("Cursor AI Developer Suite", "CognoDB", "codebase_graph", True),
+    ("Cursor AI Developer Suite", "Qdrant", "vector_embeddings", True),
 
     # Cloudflare Zero Trust Shield
-    ("Cloudflare Zero Trust Shield", "USES", "Rust", {"layer": "edge_proxy", "critical": True}),
-    ("Cloudflare Zero Trust Shield", "USES", "Go", {"layer": "control_plane", "critical": True}),
-    ("Cloudflare Zero Trust Shield", "USES", "Redis", {"layer": "rate_limiting", "critical": True}),
-    ("Cloudflare Zero Trust Shield", "USES", "Prometheus", {"layer": "telemetry", "critical": True}),
+    ("Cloudflare Zero Trust Shield", "Rust", "edge_proxy", True),
+    ("Cloudflare Zero Trust Shield", "Go", "control_plane", True),
+    ("Cloudflare Zero Trust Shield", "Redis", "rate_limiting", True),
+    ("Cloudflare Zero Trust Shield", "Prometheus", "telemetry", True),
 
     # Spotify Social Discovery Graph
-    ("Spotify Social Discovery Graph", "USES", "Python", {"layer": "graph_mining", "critical": True}),
-    ("Spotify Social Discovery Graph", "USES", "CognoDB", {"layer": "social_graph", "critical": True}),
-    ("Spotify Social Discovery Graph", "USES", "Kafka", {"layer": "listen_events", "critical": True}),
-    ("Spotify Social Discovery Graph", "USES", "GCP", {"layer": "cloud", "critical": True}),
+    ("Spotify Social Discovery Graph", "Python", "graph_mining", True),
+    ("Spotify Social Discovery Graph", "CognoDB", "social_graph", True),
+    ("Spotify Social Discovery Graph", "Kafka", "listen_events", True),
+    ("Spotify Social Discovery Graph", "GCP", "cloud", True),
 
     # BioGen Genomic Variant Graph
-    ("BioGen Genomic Variant Graph", "USES", "Python", {"layer": "bioinformatics", "critical": True}),
-    ("BioGen Genomic Variant Graph", "USES", "CognoDB", {"layer": "mutation_graph", "critical": True}),
-    ("BioGen Genomic Variant Graph", "USES", "PyTorch", {"layer": "drug_affinity", "critical": True}),
-    ("BioGen Genomic Variant Graph", "USES", "PostgreSQL", {"layer": "clinical_records", "critical": True}),
+    ("BioGen Genomic Variant Graph", "Python", "bioinformatics", True),
+    ("BioGen Genomic Variant Graph", "CognoDB", "mutation_graph", True),
+    ("BioGen Genomic Variant Graph", "PyTorch", "drug_affinity", True),
+    ("BioGen Genomic Variant Graph", "PostgreSQL", "clinical_records", True),
 
     # Figma Realtime Canvas
-    ("Figma Realtime Multi-User Canvas", "USES", "TypeScript", {"layer": "frontend", "critical": True}),
-    ("Figma Realtime Multi-User Canvas", "USES", "React", {"layer": "ui", "critical": True}),
-    ("Figma Realtime Multi-User Canvas", "USES", "Rust", {"layer": "wasm_renderer", "critical": True}),
-    ("Figma Realtime Multi-User Canvas", "USES", "C++", {"layer": "geometry_engine", "critical": True}),
+    ("Figma Realtime Multi-User Canvas", "TypeScript", "frontend", True),
+    ("Figma Realtime Multi-User Canvas", "React", "ui", True),
+    ("Figma Realtime Multi-User Canvas", "Rust", "wasm_renderer", True),
+    ("Figma Realtime Multi-User Canvas", "C++", "geometry_engine", True),
 
     # Discord Voice & Gateway Cluster
-    ("Discord Voice & Gateway Cluster", "USES", "Rust", {"layer": "voice_gateway", "critical": True}),
-    ("Discord Voice & Gateway Cluster", "USES", "Go", {"layer": "chat_router", "critical": True}),
-    ("Discord Voice & Gateway Cluster", "USES", "Redis", {"layer": "presence", "critical": True}),
-    ("Discord Voice & Gateway Cluster", "USES", "Prometheus", {"layer": "monitoring", "critical": True}),
+    ("Discord Voice & Gateway Cluster", "Rust", "voice_gateway", True),
+    ("Discord Voice & Gateway Cluster", "Go", "chat_router", True),
+    ("Discord Voice & Gateway Cluster", "Redis", "presence", True),
+    ("Discord Voice & Gateway Cluster", "Prometheus", "monitoring", True),
 
     # Shopify Flash-Sale Checkout
-    ("Shopify Flash-Sale Checkout", "USES", "React", {"layer": "buyer_ui", "critical": True}),
-    ("Shopify Flash-Sale Checkout", "USES", "Tailwind CSS", {"layer": "styling", "critical": False}),
-    ("Shopify Flash-Sale Checkout", "USES", "Go", {"layer": "order_pipeline", "critical": True}),
-    ("Shopify Flash-Sale Checkout", "USES", "PostgreSQL", {"layer": "inventory_db", "critical": True}),
-    ("Shopify Flash-Sale Checkout", "USES", "Kafka", {"layer": "event_queue", "critical": True}),
+    ("Shopify Flash-Sale Checkout", "React", "buyer_ui", True),
+    ("Shopify Flash-Sale Checkout", "Tailwind CSS", "styling", False),
+    ("Shopify Flash-Sale Checkout", "Go", "order_pipeline", True),
+    ("Shopify Flash-Sale Checkout", "PostgreSQL", "inventory_db", True),
+    ("Shopify Flash-Sale Checkout", "Kafka", "event_queue", True),
 
     # Anthropic Constitutional Alignment Fleet
-    ("Anthropic Constitutional Alignment Fleet", "USES", "Python", {"layer": "pipeline", "critical": True}),
-    ("Anthropic Constitutional Alignment Fleet", "USES", "PyTorch", {"layer": "rlhf", "critical": True}),
-    ("Anthropic Constitutional Alignment Fleet", "USES", "CUDA", {"layer": "gpu_cluster", "critical": True}),
-    ("Anthropic Constitutional Alignment Fleet", "USES", "Kubernetes", {"layer": "gpu_orchestration", "critical": True}),
+    ("Anthropic Constitutional Alignment Fleet", "Python", "pipeline", True),
+    ("Anthropic Constitutional Alignment Fleet", "PyTorch", "rlhf", True),
+    ("Anthropic Constitutional Alignment Fleet", "CUDA", "gpu_cluster", True),
+    ("Anthropic Constitutional Alignment Fleet", "Kubernetes", "gpu_orchestration", True),
 
     # Supabase Realtime Postgres Engine
-    ("Supabase Realtime Postgres Engine", "USES", "PostgreSQL", {"layer": "core_storage", "critical": True}),
-    ("Supabase Realtime Postgres Engine", "USES", "Rust", {"layer": "wal_parser", "critical": True}),
-    ("Supabase Realtime Postgres Engine", "USES", "TypeScript", {"layer": "client_sdk", "critical": False}),
+    ("Supabase Realtime Postgres Engine", "PostgreSQL", "core_storage", True),
+    ("Supabase Realtime Postgres Engine", "Rust", "wal_parser", True),
+    ("Supabase Realtime Postgres Engine", "TypeScript", "client_sdk", False),
 ]
 
 # Project -> BELONGS_TO -> Domain
@@ -311,38 +312,36 @@ PROJECT_COMPANY_RELATIONSHIPS = [
 
 # Technology -> DEPENDS_ON / RELATED_TO / SIMILAR_TO -> Technology
 TECH_INTER_RELATIONSHIPS = [
-    # Framework / Library dependencies
-    ("FastAPI", "DEPENDS_ON", "Python", {"type": "runtime", "weight": 1.0}),
-    ("Django", "DEPENDS_ON", "Python", {"type": "runtime", "weight": 1.0}),
-    ("Next.js", "DEPENDS_ON", "React", {"type": "runtime", "weight": 1.0}),
-    ("Next.js", "DEPENDS_ON", "TypeScript", {"type": "development", "weight": 0.9}),
-    ("React", "DEPENDS_ON", "TypeScript", {"type": "types", "weight": 0.8}),
-    ("PyTorch", "DEPENDS_ON", "Python", {"type": "binding", "weight": 1.0}),
-    ("PyTorch", "DEPENDS_ON", "CUDA", {"type": "acceleration", "weight": 1.0}),
-    ("TensorFlow", "DEPENDS_ON", "Python", {"type": "binding", "weight": 1.0}),
-    ("TensorFlow", "DEPENDS_ON", "CUDA", {"type": "acceleration", "weight": 1.0}),
-    ("LangChain", "DEPENDS_ON", "Python", {"type": "runtime", "weight": 1.0}),
-    ("LlamaIndex", "DEPENDS_ON", "Python", {"type": "runtime", "weight": 1.0}),
-    ("Hugging Face Transformers", "DEPENDS_ON", "PyTorch", {"type": "backend", "weight": 1.0}),
-    ("vLLM", "DEPENDS_ON", "PyTorch", {"type": "backend", "weight": 1.0}),
-    ("vLLM", "DEPENDS_ON", "CUDA", {"type": "kernel", "weight": 1.0}),
-    ("scikit-learn", "DEPENDS_ON", "Python", {"type": "runtime", "weight": 1.0}),
-    ("Kubernetes", "DEPENDS_ON", "Docker", {"type": "container_runtime", "weight": 0.9}),
-    ("Kubernetes", "DEPENDS_ON", "Go", {"type": "implementation", "weight": 1.0}),
-    ("Grafana", "DEPENDS_ON", "Prometheus", {"type": "data_source", "weight": 0.95}),
+    ("FastAPI", "DEPENDS_ON", "Python", "runtime", 1.0),
+    ("Django", "DEPENDS_ON", "Python", "runtime", 1.0),
+    ("Next.js", "DEPENDS_ON", "React", "runtime", 1.0),
+    ("Next.js", "DEPENDS_ON", "TypeScript", "development", 0.9),
+    ("React", "DEPENDS_ON", "TypeScript", "types", 0.8),
+    ("PyTorch", "DEPENDS_ON", "Python", "binding", 1.0),
+    ("PyTorch", "DEPENDS_ON", "CUDA", "acceleration", 1.0),
+    ("TensorFlow", "DEPENDS_ON", "Python", "binding", 1.0),
+    ("TensorFlow", "DEPENDS_ON", "CUDA", "acceleration", 1.0),
+    ("LangChain", "DEPENDS_ON", "Python", "runtime", 1.0),
+    ("LlamaIndex", "DEPENDS_ON", "Python", "runtime", 1.0),
+    ("Hugging Face Transformers", "DEPENDS_ON", "PyTorch", "backend", 1.0),
+    ("vLLM", "DEPENDS_ON", "PyTorch", "backend", 1.0),
+    ("vLLM", "DEPENDS_ON", "CUDA", "kernel", 1.0),
+    ("scikit-learn", "DEPENDS_ON", "Python", "runtime", 1.0),
+    ("Kubernetes", "DEPENDS_ON", "Docker", "container_runtime", 0.9),
+    ("Kubernetes", "DEPENDS_ON", "Go", "implementation", 1.0),
+    ("Grafana", "DEPENDS_ON", "Prometheus", "data_source", 0.95),
 
-    # Related & Similar Technologies
-    ("CognoDB", "RELATED_TO", "Neo4j", {"strength": 0.95, "context": "Both speak openCypher over Bolt protocol"}),
-    ("CognoDB", "RELATED_TO", "FastAPI", {"strength": 0.85, "context": "Commonly paired for high-performance graph API services"}),
-    ("CognoDB", "RELATED_TO", "Python", {"strength": 0.90, "context": "Official driver and SDK ecosystem"}),
-    ("FastAPI", "RELATED_TO", "PostgreSQL", {"strength": 0.88, "context": "Standard async enterprise backend stack"}),
-    ("FastAPI", "RELATED_TO", "Redis", {"strength": 0.82, "context": "Used for session caching and rate-limiting"}),
-    ("Pinecone", "SIMILAR_TO", "Qdrant", {"alternative_to": True, "reason": "Managed SaaS vs Open-source Rust vector engines"}),
-    ("PyTorch", "SIMILAR_TO", "TensorFlow", {"alternative_to": True, "reason": "Dynamic execution vs Static/XLA deep learning graphs"}),
-    ("Next.js", "SIMILAR_TO", "Vue.js", {"alternative_to": True, "reason": "React vs Vue progressive web architectures"}),
-    ("CognoDB", "RELATED_TO", "Pinecone", {"strength": 0.88, "context": "Graph + Vector hybrid retrieval for advanced RAG"}),
-    ("Kafka", "RELATED_TO", "Redis", {"strength": 0.75, "context": "Event streaming alongside fast distributed cache"}),
-    ("Rust", "RELATED_TO", "WebAssembly", {"strength": 0.92, "context": "Primary compilation target for high-performance in-browser execution"}),
+    ("CognoDB", "RELATED_TO", "Neo4j", "Both speak openCypher over Bolt protocol", 0.95),
+    ("CognoDB", "RELATED_TO", "FastAPI", "Commonly paired for high-performance graph API services", 0.85),
+    ("CognoDB", "RELATED_TO", "Python", "Official driver and SDK ecosystem", 0.90),
+    ("FastAPI", "RELATED_TO", "PostgreSQL", "Standard async enterprise backend stack", 0.88),
+    ("FastAPI", "RELATED_TO", "Redis", "Used for session caching and rate-limiting", 0.82),
+    ("Pinecone", "SIMILAR_TO", "Qdrant", "Managed SaaS vs Open-source Rust vector engines", 0.9),
+    ("PyTorch", "SIMILAR_TO", "TensorFlow", "Dynamic execution vs Static/XLA deep learning graphs", 0.9),
+    ("Next.js", "SIMILAR_TO", "Vue.js", "React vs Vue progressive web architectures", 0.85),
+    ("CognoDB", "RELATED_TO", "Pinecone", "Graph + Vector hybrid retrieval for advanced RAG", 0.88),
+    ("Kafka", "RELATED_TO", "Redis", "Event streaming alongside fast distributed cache", 0.75),
+    ("Rust", "RELATED_TO", "WebAssembly", "Primary compilation target for high-performance in-browser execution", 0.92),
 ]
 
 # Technology -> BELONGS_TO -> Domain
@@ -375,46 +374,53 @@ TECH_DOMAIN_RELATIONSHIPS = [
     ("Prometheus", "Cloud & DevOps"),
     ("Grafana", "Cloud & DevOps"),
     ("Terraform", "Cloud & DevOps"),
+    ("WebAssembly", "Web Platforms & Frontend"),
 ]
 
 # Technology -> REQUIRES_SKILL -> Skill
 TECH_SKILL_RELATIONSHIPS = [
-    ("CognoDB", "Graph Data Modeling", {"proficiency": "advanced"}),
-    ("CognoDB", "openCypher Optimization", {"proficiency": "advanced"}),
-    ("Neo4j", "openCypher Optimization", {"proficiency": "advanced"}),
-    ("FastAPI", "Async Python Concurrency", {"proficiency": "intermediate"}),
-    ("PyTorch", "Transformer Architecture", {"proficiency": "advanced"}),
-    ("CUDA", "GPU Kernel Optimization", {"proficiency": "advanced"}),
-    ("Pinecone", "Vector Similarity Search", {"proficiency": "intermediate"}),
-    ("Qdrant", "Vector Similarity Search", {"proficiency": "intermediate"}),
-    ("Kafka", "Stream Processing", {"proficiency": "advanced"}),
-    ("Kubernetes", "Microservices Orchestration", {"proficiency": "advanced"}),
-    ("LangChain", "Prompt Engineering & RAG", {"proficiency": "intermediate"}),
-    ("Next.js", "React Server Components", {"proficiency": "advanced"}),
-    ("Rust", "Distributed Consensus", {"proficiency": "advanced"}),
+    ("CognoDB", "Graph Data Modeling", "advanced"),
+    ("CognoDB", "openCypher Optimization", "advanced"),
+    ("Neo4j", "openCypher Optimization", "advanced"),
+    ("FastAPI", "Async Python Concurrency", "intermediate"),
+    ("PyTorch", "Transformer Architecture", "advanced"),
+    ("CUDA", "GPU Kernel Optimization", "advanced"),
+    ("Pinecone", "Vector Similarity Search", "intermediate"),
+    ("Qdrant", "Vector Similarity Search", "intermediate"),
+    ("Kafka", "Stream Processing", "advanced"),
+    ("Kubernetes", "Microservices Orchestration", "advanced"),
+    ("LangChain", "Prompt Engineering & RAG", "intermediate"),
+    ("Next.js", "React Server Components", "advanced"),
+    ("Rust", "Distributed Consensus", "advanced"),
 ]
 
 # Role -> REQUIRES -> Skill
 ROLE_SKILL_RELATIONSHIPS = [
-    ("Graph Database Architect", "Graph Data Modeling", {"importance": "core"}),
-    ("Graph Database Architect", "openCypher Optimization", {"importance": "core"}),
-    ("AI/ML Platform Engineer", "Vector Similarity Search", {"importance": "core"}),
-    ("AI/ML Platform Engineer", "Transformer Architecture", {"importance": "core"}),
-    ("AI/ML Platform Engineer", "GPU Kernel Optimization", {"importance": "secondary"}),
-    ("Full-Stack Web Architect", "Async Python Concurrency", {"importance": "core"}),
-    ("Full-Stack Web Architect", "React Server Components", {"importance": "core"}),
-    ("Distributed Systems Engineer", "Distributed Consensus", {"importance": "core"}),
-    ("Distributed Systems Engineer", "Stream Processing", {"importance": "core"}),
-    ("Data Platform Architect", "Stream Processing", {"importance": "core"}),
-    ("Data Platform Architect", "Graph Data Modeling", {"importance": "secondary"}),
-    ("Cloud & DevOps SRE", "Microservices Orchestration", {"importance": "core"}),
-    ("Security & Identity Engineer", "Zero Trust Security", {"importance": "core"}),
+    ("Graph Database Architect", "Graph Data Modeling", "core"),
+    ("Graph Database Architect", "openCypher Optimization", "core"),
+    ("AI/ML Platform Engineer", "Vector Similarity Search", "core"),
+    ("AI/ML Platform Engineer", "Transformer Architecture", "core"),
+    ("AI/ML Platform Engineer", "GPU Kernel Optimization", "secondary"),
+    ("Full-Stack Web Architect", "Async Python Concurrency", "core"),
+    ("Full-Stack Web Architect", "React Server Components", "core"),
+    ("Distributed Systems Engineer", "Distributed Consensus", "core"),
+    ("Distributed Systems Engineer", "Stream Processing", "core"),
+    ("Data Platform Architect", "Stream Processing", "core"),
+    ("Data Platform Architect", "Graph Data Modeling", "secondary"),
+    ("Cloud & DevOps SRE", "Microservices Orchestration", "core"),
+    ("Security & Identity Engineer", "Zero Trust Security", "core"),
 ]
 
 
 # ==============================================================================
 # SEED EXECUTION ENGINE
 # ==============================================================================
+
+def execute_cypher(session, query: str, **params):
+    """Executes Cypher and fully consumes result buffer to prevent socket stalls."""
+    result = session.run(query, **params)
+    result.consume()
+
 
 def run_seed(clear_first: bool = False):
     """Executes the seed workflow against CognoDB."""
@@ -435,7 +441,9 @@ def run_seed(clear_first: bool = False):
         driver = GraphDatabase.driver(
             COGNODB_URI,
             auth=(COGNODB_USERNAME, COGNODB_PASSWORD),
-            connection_timeout=15.0,
+            max_connection_lifetime=3600,
+            max_connection_pool_size=10,
+            connection_timeout=20.0,
         )
         driver.verify_connectivity()
         print("✅ CognoDB connection verified successfully.\n")
@@ -448,150 +456,197 @@ def run_seed(clear_first: bool = False):
         # Optional: Clear existing graph data
         if clear_first:
             print("⚠️  --clear flag provided. Removing existing nodes and relationships...")
-            session.run("MATCH (n) DETACH DELETE n")
+            execute_cypher(session, "MATCH (n) DETACH DELETE n")
             print("🧹 Existing data cleared.\n")
 
         # Step 1: Create Domains
         print("📁 Seeding Domains...")
         for dom in DOMAINS:
-            session.run("""
-                MERGE (d:Domain {name: $name})
-                SET d.category = $category,
-                    d.description = $description
-            """, **dom)
+            execute_cypher(
+                session,
+                "MERGE (d:Domain {name: $name}) SET d.category = $category, d.description = $description",
+                **dom
+            )
         print(f"   ✓ Seeded {len(DOMAINS)} Domain nodes.")
 
         # Step 2: Create Companies
         print("🏢 Seeding Companies...")
         for comp in COMPANIES:
-            session.run("""
-                MERGE (c:Company {name: $name})
-                SET c.category = $category,
-                    c.description = $description
-            """, **comp)
+            execute_cypher(
+                session,
+                "MERGE (c:Company {name: $name}) SET c.category = $category, c.description = $description",
+                **comp
+            )
         print(f"   ✓ Seeded {len(COMPANIES)} Company nodes.")
 
         # Step 3: Create Technologies & Sub-labels
         print("⚡ Seeding Technologies, Languages, Frameworks, and Databases...")
         for tech in TECHNOLOGIES:
             labels_str = ":".join(tech["labels"])
-            session.run(f"""
-                MERGE (t:{labels_str} {{name: $name}})
-                SET t.category = $category,
-                    t.description = $description
-            """, name=tech["name"], category=tech["category"], description=tech["description"])
+            execute_cypher(
+                session,
+                f"MERGE (t:{labels_str} {{name: $name}}) SET t.category = $category, t.description = $description",
+                name=tech["name"],
+                category=tech["category"],
+                description=tech["description"],
+            )
         print(f"   ✓ Seeded {len(TECHNOLOGIES)} Technology nodes.")
 
         # Step 4: Create Projects
         print("🚀 Seeding Production Projects...")
         for proj in PROJECTS:
-            session.run("""
-                MERGE (p:Project {name: $name})
-                SET p.category = $category,
-                    p.description = $description
-            """, **proj)
+            execute_cypher(
+                session,
+                "MERGE (p:Project {name: $name}) SET p.category = $category, p.description = $description",
+                **proj
+            )
         print(f"   ✓ Seeded {len(PROJECTS)} Project nodes.")
 
         # Step 5: Create Skills
         print("💡 Seeding Technical Skills...")
         for skill in SKILLS:
-            session.run("""
-                MERGE (s:Skill {name: $name})
-                SET s.category = $category,
-                    s.description = $description
-            """, **skill)
+            execute_cypher(
+                session,
+                "MERGE (s:Skill {name: $name}) SET s.category = $category, s.description = $description",
+                **skill
+            )
         print(f"   ✓ Seeded {len(SKILLS)} Skill nodes.")
 
         # Step 6: Create Roles
         print("👥 Seeding Engineering Roles...")
         for role in ROLES:
-            session.run("""
-                MERGE (r:Role {name: $name})
-                SET r.category = $category,
-                    r.description = $description
-            """, **role)
+            execute_cypher(
+                session,
+                "MERGE (r:Role {name: $name}) SET r.category = $category, r.description = $description",
+                **role
+            )
         print(f"   ✓ Seeded {len(ROLES)} Role nodes.")
 
         # Step 7: Create Project -> USES -> Technology relationships
         print("🔗 Linking Projects to Technologies (USES)...")
-        for proj_name, rel, tech_name, props in PROJECT_TECH_RELATIONSHIPS:
-            session.run("""
+        for proj_name, tech_name, layer, critical in PROJECT_TECH_RELATIONSHIPS:
+            execute_cypher(
+                session,
+                """
                 MATCH (p:Project {name: $proj_name})
                 MATCH (t:Technology {name: $tech_name})
                 MERGE (p)-[r:USES]->(t)
                 SET r.layer = $layer,
                     r.critical = $critical
-            """, proj_name=proj_name, tech_name=tech_name, layer=props.get("layer", "core"), critical=props.get("critical", True))
+                """,
+                proj_name=proj_name,
+                tech_name=tech_name,
+                layer=layer,
+                critical=critical,
+            )
         print(f"   ✓ Seeded {len(PROJECT_TECH_RELATIONSHIPS)} Project-Technology relationships.")
 
         # Step 8: Create Project -> BELONGS_TO -> Domain
         print("🔗 Linking Projects to Domains (BELONGS_TO)...")
         for proj_name, dom_name in PROJECT_DOMAIN_RELATIONSHIPS:
-            session.run("""
+            execute_cypher(
+                session,
+                """
                 MATCH (p:Project {name: $proj_name})
                 MATCH (d:Domain {name: $dom_name})
                 MERGE (p)-[r:BELONGS_TO]->(d)
-            """, proj_name=proj_name, dom_name=dom_name)
+                """,
+                proj_name=proj_name,
+                dom_name=dom_name,
+            )
         print(f"   ✓ Seeded {len(PROJECT_DOMAIN_RELATIONSHIPS)} Project-Domain relationships.")
 
         # Step 9: Create Project -> DEVELOPED_BY -> Company
         print("🔗 Linking Projects to Companies (DEVELOPED_BY)...")
         for proj_name, comp_name in PROJECT_COMPANY_RELATIONSHIPS:
-            session.run("""
+            execute_cypher(
+                session,
+                """
                 MATCH (p:Project {name: $proj_name})
                 MATCH (c:Company {name: $comp_name})
                 MERGE (p)-[r:DEVELOPED_BY]->(c)
-            """, proj_name=proj_name, comp_name=comp_name)
+                """,
+                proj_name=proj_name,
+                comp_name=comp_name,
+            )
         print(f"   ✓ Seeded {len(PROJECT_COMPANY_RELATIONSHIPS)} Project-Company relationships.")
 
         # Step 10: Create Technology -> DEPENDS_ON / RELATED_TO / SIMILAR_TO -> Technology
         print("🔗 Linking Inter-Technology Relationships (DEPENDS_ON, RELATED_TO, SIMILAR_TO)...")
-        for t1, rel_type, t2, props in TECH_INTER_RELATIONSHIPS:
-            session.run(f"""
+        for t1, rel_type, t2, context_val, weight_val in TECH_INTER_RELATIONSHIPS:
+            execute_cypher(
+                session,
+                f"""
                 MATCH (a:Technology {{name: $t1}})
                 MATCH (b:Technology {{name: $t2}})
                 MERGE (a)-[r:{rel_type}]->(b)
-                SET r += $props
-            """, t1=t1, t2=t2, props=props)
+                SET r.context = $context_val,
+                    r.weight = $weight_val
+                """,
+                t1=t1,
+                t2=t2,
+                context_val=context_val,
+                weight_val=weight_val,
+            )
         print(f"   ✓ Seeded {len(TECH_INTER_RELATIONSHIPS)} Inter-Technology relationships.")
 
         # Step 11: Create Technology -> BELONGS_TO -> Domain
         print("🔗 Linking Technologies to Domains...")
         for tech_name, dom_name in TECH_DOMAIN_RELATIONSHIPS:
-            session.run("""
+            execute_cypher(
+                session,
+                """
                 MATCH (t:Technology {name: $tech_name})
                 MATCH (d:Domain {name: $dom_name})
                 MERGE (t)-[r:BELONGS_TO]->(d)
-            """, tech_name=tech_name, dom_name=dom_name)
+                """,
+                tech_name=tech_name,
+                dom_name=dom_name,
+            )
         print(f"   ✓ Seeded {len(TECH_DOMAIN_RELATIONSHIPS)} Technology-Domain relationships.")
 
         # Step 12: Create Technology -> REQUIRES_SKILL -> Skill
         print("🔗 Linking Technologies to Skills...")
-        for tech_name, skill_name, props in TECH_SKILL_RELATIONSHIPS:
-            session.run("""
+        for tech_name, skill_name, prof in TECH_SKILL_RELATIONSHIPS:
+            execute_cypher(
+                session,
+                """
                 MATCH (t:Technology {name: $tech_name})
                 MATCH (s:Skill {name: $skill_name})
                 MERGE (t)-[r:REQUIRES_SKILL]->(s)
                 SET r.proficiency = $proficiency
-            """, tech_name=tech_name, skill_name=skill_name, proficiency=props.get("proficiency", "intermediate"))
+                """,
+                tech_name=tech_name,
+                skill_name=skill_name,
+                proficiency=prof,
+            )
         print(f"   ✓ Seeded {len(TECH_SKILL_RELATIONSHIPS)} Technology-Skill relationships.")
 
         # Step 13: Create Role -> REQUIRES -> Skill
         print("🔗 Linking Roles to Skills...")
-        for role_name, skill_name, props in ROLE_SKILL_RELATIONSHIPS:
-            session.run("""
+        for role_name, skill_name, imp in ROLE_SKILL_RELATIONSHIPS:
+            execute_cypher(
+                session,
+                """
                 MATCH (r:Role {name: $role_name})
                 MATCH (s:Skill {name: $skill_name})
                 MERGE (r)-[rel:REQUIRES]->(s)
                 SET rel.importance = $importance
-            """, role_name=role_name, skill_name=skill_name, importance=props.get("importance", "core"))
+                """,
+                role_name=role_name,
+                skill_name=skill_name,
+                importance=imp,
+            )
         print(f"   ✓ Seeded {len(ROLE_SKILL_RELATIONSHIPS)} Role-Skill relationships.")
 
         # Verification stats
-        node_res = session.run("MATCH (n) RETURN count(n) AS total_nodes").single()
-        rel_res = session.run("MATCH ()-[r]->() RETURN count(r) AS total_rels").single()
-        total_nodes = node_res["total_nodes"] if node_res else 0
-        total_rels = rel_res["total_rels"] if rel_res else 0
+        node_result = session.run("MATCH (n) RETURN count(n) AS total_nodes")
+        node_rec = node_result.single()
+        rel_result = session.run("MATCH ()-[r]->() RETURN count(r) AS total_rels")
+        rel_rec = rel_result.single()
+        
+        total_nodes = node_rec["total_nodes"] if node_rec else 0
+        total_rels = rel_rec["total_rels"] if rel_rec else 0
 
     driver.close()
     elapsed = round(time.time() - t0, 2)
