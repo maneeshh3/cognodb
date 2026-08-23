@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechGraph — Technology & Project Relationship Explorer (CognoDB)</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Vis-Network CDN for Interactive Graph Visualization -->
+  <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Application CSS -->
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+  <!-- =========================================================================
+       Header
+       ========================================================================= -->
+  <header class="app-header">
+    <div class="header-container">
+      <div style="display: flex; align-items: center; gap: 16px;">
+        <a href="/" class="logo-brand">
+          <img src="/static/favicon.svg" alt="TechGraph Logo" class="logo-icon" />
+          <span class="logo-text">TechGraph</span>
+        </a>
+        <span class="logo-badge">CognoDB Layer</span>
+      </div>
+
+      <!-- Universal Search Bar -->
+      <div class="search-wrapper">
+        <div class="search-input-box">
+          <i data-lucide="search"></i>
+          <input
+            type="text"
+            id="global-search-input"
+            class="search-input"
+            placeholder="Search technologies, projects, skills, roles (e.g. Python, FastAPI, Agent)..."
+            autocomplete="off"
+          />
+        </div>
+        <div id="search-dropdown" class="search-dropdown"></div>
+      </div>
+
+      <!-- Status & Links -->
+      <div class="header-actions">
+        <div id="db-status-pill" class="status-pill healthy">
+          <span class="status-dot"></span>
+          <span id="db-status-text">Checking CognoDB...</span>
+        </div>
+        <a href="/docs" target="_blank" class="github-link" title="Open FastAPI Interactive API Docs">
+          <i data-lucide="file-text"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Navigation Tabs
+       ========================================================================= -->
+  <nav class="tabs-nav-bar">
+    <div class="tabs-container">
+      <button class="tab-btn active" data-tab="tab-overview">
+        <i data-lucide="layout-dashboard"></i> Overview & Hubs
+      </button>
+      <button class="tab-btn" data-tab="tab-explorer">
+        <i data-lucide="network"></i> Interactive Graph Explorer
+      </button>
+      <button class="tab-btn" data-tab="tab-pathfinder">
+        <i data-lucide="git-merge"></i> Path Finder & Traversal
+      </button>
+      <button class="tab-btn" data-tab="tab-recommendations">
+        <i data-lucide="sparkles"></i> Explainable Recommendations
+      </button>
+      <button class="tab-btn" data-tab="tab-impact">
+        <i data-lucide="alert-triangle"></i> Blast Radius Analyzer
+      </button>
+      <button class="tab-btn" data-tab="tab-bridges">
+        <i data-lucide="git-pull-request"></i> Domain Bridges
+      </button>
+      <button class="tab-btn" data-tab="tab-cypher">
+        <i data-lucide="code-2"></i> Cypher Lab & SQL Diff
+      </button>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       Main Content
+       ========================================================================= -->
+  <main class="main-content">
+
+    <!-- TAB 1: OVERVIEW & HUBS -->
+    <section id="tab-overview" class="tab-pane active">
+      <!-- Quick Stats Counters -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon-wrapper cyan"><i data-lucide="layers"></i></div>
+          <div class="stat-details">
+            <span id="stat-total-nodes" class="stat-value">--</span>
+            <span class="stat-label">Total Graph Nodes</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper indigo"><i data-lucide="share-2"></i></div>
+          <div class="stat-details">
+            <span id="stat-total-rels" class="stat-value">--</span>
+            <span class="stat-label">Typed Relationships</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper emerald"><i data-lucide="cpu"></i></div>
+          <div class="stat-details">
+            <span id="stat-total-techs" class="stat-value">--</span>
+            <span class="stat-label">Technologies & Frameworks</span>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon-wrapper purple"><i data-lucide="box"></i></div>
+          <div class="stat-details">
+            <span id="stat-total-projs" class="stat-value">--</span>
+            <span class="stat-label">Production Projects</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Two Column Layout: Top Degree Centrality Hubs & Ecosystem Overlaps -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+        <div class="card">
+          <h3 class="card-title"><i data-lucide="compass"></i> Top Degree Centrality Hubs</h3>
+          <p style="font-size: 12px; color: #94a3b8; margin-bottom: 14px;">
+            Nodes with the highest density of inbound and outbound graph connections across projects, skills, and dependencies.
+          </p>
+          <div id="top-hubs-list" style="display: flex; flex-direction: column; gap: 4px;">
+            <div class="loading-state"><div class="spinner"></div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title"><i data-lucide="boxes"></i> Shared Project Ecosystems (Jaccard Overlap)</h3>
+          <p style="font-size: 12px; color: #94a3b8; margin-bottom: 14px;">
+            Project pairs identified by graph co-occurrence sharing high architectural tech-stack similarity.
+          </p>
+          <div id="ecosystems-list">
+            <div class="loading-state"><div class="spinner"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: INTERACTIVE GRAPH EXPLORER -->
+    <section id="tab-explorer" class="tab-pane">
+      <div class="graph-explorer-layout">
+        <!-- Canvas Container -->
+        <div class="graph-canvas-container">
+          <div class="graph-toolbar">
+            <div class="graph-filters">
+              <button class="filter-chip active" data-filter="All">All</button>
+              <button class="filter-chip" data-filter="Technology">Technology</button>
+              <button class="filter-chip" data-filter="Project">Project</button>
+              <button class="filter-chip" data-filter="Domain">Domain</button>
+              <button class="filter-chip" data-filter="Skill">Skill</button>
+              <button class="filter-chip" data-filter="Role">Role</button>
+              <button class="filter-chip" data-filter="Company">Company</button>
+            </div>
+            <div class="graph-actions">
+              <button id="btn-zoom-in" class="icon-btn" title="Zoom In"><i data-lucide="zoom-in"></i></button>
+              <button id="btn-zoom-out" class="icon-btn" title="Zoom Out"><i data-lucide="zoom-out"></i></button>
+              <button id="btn-fit-graph" class="icon-btn" title="Fit to Screen"><i data-lucide="maximize"></i></button>
+              <button id="btn-toggle-physics" class="icon-btn" style="color: #38bdf8;" title="Toggle Physics Simulation"><i data-lucide="zap"></i></button>
+            </div>
+          </div>
+          <div id="network-canvas"></div>
+        </div>
+
+        <!-- Node Details Drawer -->
+        <div class="node-drawer">
+          <div id="node-drawer-content">
+            <div class="drawer-empty-state">
+              <i data-lucide="mouse-pointer-click" style="font-size: 32px; color: #64748b;"></i>
+              <div>
+                <h4 style="color: #f8fafc; font-weight: 600;">Click any Node to Inspect</h4>
+                <p style="font-size: 12px; margin-top: 4px;">Explore 1-hop ego networks, direct neighbors, properties, and deep relationships.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PATH FINDER & TRAVERSAL -->
+    <section id="tab-pathfinder" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><i data-lucide="git-merge"></i> Multi-Hop Path Discovery</h2>
+          <p class="section-subtitle">
+            Find the shortest and most meaningful graph relationship chain between any two arbitrary technologies or projects.
+          </p>
+        </div>
+      </div>
+
+      <div class="pathfinder-box">
+        <form id="path-finder-form" class="path-inputs-row">
+          <div class="input-group">
+            <label class="input-label">Source Entity (From)</label>
+            <select id="path-source-select" class="form-select"></select>
+          </div>
+          <button type="button" id="btn-swap-path" class="path-swap-btn" title="Swap Entities">
+            <i data-lucide="arrow-left-right"></i>
+          </button>
+          <div class="input-group">
+            <label class="input-label">Target Entity (To)</label>
+            <select id="path-target-select" class="form-select"></select>
+          </div>
+          <div style="margin-top: 18px;">
+            <button type="submit" class="btn btn-primary" style="height: 42px; padding: 0 24px;">
+              <i data-lucide="search"></i> Find Connection
+            </button>
+          </div>
+        </form>
+
+        <div id="path-results-container">
+          <div class="empty-state">
+            <i data-lucide="compass" style="font-size: 32px; color: #64748b;"></i>
+            <div>Select a source and target above and click <strong>Find Connection</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXPLAINABLE RECOMMENDATIONS -->
+    <section id="tab-recommendations" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><i data-lucide="sparkles"></i> Graph-Native Explainable Recommendations</h2>
+          <p class="section-subtitle">
+            Discovers companion technologies through collaborative project co-usage, shared domains, and skill chains with transparent reasoning.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; gap: 16px; align-items: flex-end; max-width: 500px;">
+          <div class="input-group" style="flex: 1;">
+            <label class="input-label">Select Technology to Explore</label>
+            <select id="rec-tech-select" class="form-select"></select>
+          </div>
+          <button id="btn-get-recs" class="btn btn-primary" style="height: 42px;">
+            <i data-lucide="sparkles"></i> Recommend
+          </button>
+        </div>
+
+        <div id="recs-container">
+          <div class="empty-state">
+            <i data-lucide="layers" style="font-size: 32px; color: #64748b;"></i>
+            <div>Select a technology above to view explainable recommendations.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: BLAST RADIUS & IMPACT -->
+    <section id="tab-impact" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><i data-lucide="alert-triangle"></i> Architectural Blast Radius & Impact Analyzer</h2>
+          <p class="section-subtitle">
+            Assess the upstream and downstream ripple effect if a technology, framework, or database is modified, upgraded, or deprecated.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="display: flex; gap: 16px; align-items: flex-end; max-width: 500px; margin-bottom: 20px;">
+          <div class="input-group" style="flex: 1;">
+            <label class="input-label">Select Technology / Dependency</label>
+            <select id="impact-tech-select" class="form-select"></select>
+          </div>
+          <button id="btn-run-impact" class="btn btn-primary" style="height: 42px;">
+            <i data-lucide="activity"></i> Analyze Impact
+          </button>
+        </div>
+
+        <div id="impact-container">
+          <div class="empty-state">
+            <i data-lucide="shield-alert" style="font-size: 32px; color: #64748b;"></i>
+            <div>Select a technology above to calculate its downstream blast radius.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 6: DOMAIN BRIDGES -->
+    <section id="tab-bridges" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><i data-lucide="git-pull-request"></i> Cross-Domain Bridge Technologies</h2>
+          <p class="section-subtitle">
+            Identify crucial technologies that bridge two different engineering domains through shared real-world project deployments.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <form id="bridge-form" class="path-inputs-row" style="margin-bottom: 20px;">
+          <div class="input-group">
+            <label class="input-label">Domain A</label>
+            <select id="bridge-domain-a-select" class="form-select"></select>
+          </div>
+          <div style="color: #64748b; font-weight: 700; margin-top: 18px;">↔</div>
+          <div class="input-group">
+            <label class="input-label">Domain B</label>
+            <select id="bridge-domain-b-select" class="form-select"></select>
+          </div>
+          <div style="margin-top: 18px;">
+            <button type="submit" class="btn btn-primary" style="height: 42px; padding: 0 20px;">
+              <i data-lucide="search"></i> Find Bridges
+            </button>
+          </div>
+        </form>
+
+        <div id="bridge-results-container">
+          <div class="empty-state">
+            <i data-lucide="git-merge" style="font-size: 32px; color: #64748b;"></i>
+            <div>Select two domains above to discover bridging technologies.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: CYPHER LAB & SQL DIFF -->
+    <section id="tab-cypher" class="tab-pane">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title"><i data-lucide="code-2"></i> Parameterized Cypher Showcase & Relational Comparison</h2>
+          <p class="section-subtitle">
+            Interactive lab demonstrating all 10 core openCypher queries, live execution on CognoDB, and why each query is relationally awkward in SQL.
+          </p>
+        </div>
+      </div>
+
+      <div class="cypher-lab-grid">
+        <!-- Sidebar -->
+        <div class="query-list-sidebar" id="cypher-query-list">
+          <div class="loading-state"><div class="spinner"></div></div>
+        </div>
+
+        <!-- Editor & Comparison -->
+        <div class="query-editor-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <h3 id="cypher-title" style="color: #f8fafc; font-size: 16px; font-weight: 700;">Query Title</h3>
+            <span id="cypher-exec-time" class="rec-score-badge">0.0ms</span>
+          </div>
+          <p id="cypher-explanation" style="font-size: 13px; color: #94a3b8; margin-bottom: 12px;"></p>
+
+          <!-- Cypher Code Box -->
+          <div class="code-block-wrapper">
+            <pre id="cypher-code-block" class="code-block"></pre>
+          </div>
+
+          <div style="margin: 14px 0;">
+            <button id="btn-run-cypher" class="btn btn-primary">
+              <i data-lucide="play"></i> Run Live Query on CognoDB
+            </button>
+          </div>
+
+          <!-- Why Relationally Awkward -->
+          <div class="comparison-box">
+            <div class="comparison-title"><i data-lucide="alert-circle" style="vertical-align: middle;"></i> Why Awkward in Relational SQL</div>
+            <p id="cypher-relational-comparison" class="comparison-text"></p>
+          </div>
+
+          <!-- JSON Output Viewer -->
+          <div style="margin-top: 16px;">
+            <div class="meta-heading">CognoDB Response (JSON)</div>
+            <pre id="cypher-output-viewer" class="json-output-viewer">// Click "Run Query on CognoDB" to view records...</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       Footer
+       ========================================================================= -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <div>
+        <strong>TechGraph</strong> — Built with FastAPI & CognoDB for Wexa AI
+      </div>
+      <div>
+        openCypher over Bolt Protocol • Zero Hard-Coded Credentials • Vercel Serverless Ready
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Scripts -->
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/graph.js"></script>
+  <script src="/static/js/app.js"></script>
+  <script>
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
