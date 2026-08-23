@@ -144,9 +144,9 @@ app.include_router(cypher_lab_router, prefix="/api")
 async def read_root(request: Request):
     """Renders the main TechGraph single-page application dashboard."""
     return templates.TemplateResponse(
-        "index.html",
-        {
-            "request": request,
+        request=request,
+        name="index.html",
+        context={
             "app_name": settings.app_name,
             "app_version": settings.app_version,
             "env": settings.app_env,
